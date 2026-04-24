@@ -1,0 +1,47 @@
+1.- crear base de datos en mysql
+
+CREATE DATABASE api_test;
+
+USE api_test;
+
+CREATE TABLE clientes (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nombre VARCHAR(100),
+    email VARCHAR(100),
+    telefono VARCHAR(20)
+);
+
+2.- usar postman para comprobar el crud
+
+    Método: POST : http://localhost:8000  en Body → raw → JSON:
+
+    {
+  "nombre": "Milagros",
+  "email": "test@mail.com",
+  "telefono": "999999999"
+}
+
+respuesta: {"message":"Cliente creado"}
+
+    Método: GET: http://localhost:8000 en Body → raw → JSON:
+
+  ¿respuesta: deben verse los datos creados
+
+
+    Método: PUT: http://localhost:8000?id=1 en Body → raw → JSON:
+
+respuesta: 
+    {
+  "nombre": "Milagros Update",
+  "email": "nuevo@mail.com",
+  "telefono": "888888888"
+}
+
+    Método: DELETE: http://localhost:8000?id=1 en Body → raw → JSON:
+
+
+OBJETIVO:
+Implementé una API REST en PHP con operaciones CRUD, conectada a MySQL usando PDO, con manejo de JSON y métodos HTTP
+
+abrir en el navegador ejecutar en el terminal: php -S localhost:8000
+
